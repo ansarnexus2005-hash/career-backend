@@ -1,0 +1,64 @@
+{% extends "Administration/homepage.html" %}
+
+{% block title %}{% endblock %}
+
+{% block body %}
+<body class="bg-gradient-to-br from-emerald-50 via-white to-green-50 p-8">
+    <div class="max-w-7xl mx-auto bg-white shadow-2xl rounded-2xl p-8 border border-emerald-100">
+        <h2 class="text-3xl font-semibold text-center text-emerald-700 mb-8">
+             Complaint Management
+        </h2>
+
+        <div class="overflow-x-auto rounded-xl border border-emerald-100">
+            <table class="min-w-full">
+                <thead class="bg-emerald-600 text-white">
+                    <tr>
+                        <th class="px-4 py-3 text-left">Date</th>
+                        <th class="px-4 py-3 text-left">Complaint</th>
+                        <th class="px-4 py-3 text-left">Username</th>
+                        <th class="px-4 py-3 text-left">E-mail</th>
+                        <th class="px-4 py-3 text-left">Reply</th>
+            
+                </thead>
+                <tbody class="bg-white divide-y divide-emerald-100">
+    {% for i in val %}
+    <tr class="hover:bg-emerald-50 transition-all duration-300">
+        <td class="px-4 py-3 text-gray-700">{{ i.Created_at }}</td>
+        <td class="px-4 py-3 text-gray-800">{{ i.Complaint }}</td>
+        <td class="px-4 py-3 font-semibold text-emerald-800">{{ i.USER.Name }}</td>
+        <td class="px-4 py-3 text-gray-600">{{ i.USER.Email }}</td>
+        <td class="px-4 py-3 text-center" colspan="2">
+            {% if i.Reply %}
+                <span class="text-emerald-700 font-medium">{{ i.Reply }}</span>
+            {% else %}
+                <form method="post" action="CompReply/{{ i.id }}" 
+                      class="flex flex-col sm:flex-row items-center gap-2 justify-center">
+                    {% csrf_token %}
+                    <input type="text" 
+                           name="Reply" 
+                           required 
+                           placeholder="Enter reply..."
+                           class="border border-emerald-300 bg-emerald-50 rounded-lg px-3 py-2 w-full sm:w-48 
+                                  focus:ring-2 focus:ring-emerald-500 focus:border-emerald-400 focus:outline-none">
+                    <input type="submit" 
+                           value="Send"
+                           class="bg-emerald-600 text-white px-4 py-2 rounded-lg shadow-sm 
+                                  hover:bg-emerald-700 hover:shadow-md transition duration-200 cursor-pointer">
+                </form>
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6" class="text-center text-gray-500 py-6 italic">
+            No complaints found.
+        </td>
+    </tr>
+    {% endfor %}
+</tbody>
+
+            </table>
+        </div>
+    </div>
+</body>
+{% endblock %}

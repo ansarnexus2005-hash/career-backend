@@ -1,0 +1,81 @@
+
+
+{% extends "Administration/homepage.html" %}
+
+{% block title %}{% endblock %}
+
+{% block body %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Approval</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-emerald-50 via-white to-green-50 p-8">
+    <div class="max-w-7xl mx-auto bg-white shadow-2xl rounded-2xl p-8 border border-emerald-100">
+        <h2 class="text-3xl font-semibold text-center text-emerald-700 mb-8">
+            🏢 Company Registration Requests
+        </h2>
+
+        <div class="overflow-x-auto rounded-xl border border-emerald-100">
+            <table class="min-w-full">
+                <thead class="bg-emerald-600 text-white">
+                    <tr>
+                        <th class="px-4 py-3 text-left">Company Name</th>
+                        <th class="px-4 py-3 text-left">E-mail</th>
+                        <th class="px-4 py-3 text-left">Phone No</th>
+                        <th class="px-4 py-3 text-left">Type of Industry</th>
+                        <th class="px-4 py-3 text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-emerald-100">
+    {% for i in val %}
+    <tr class="hover:bg-emerald-50 transition-all duration-300">
+        <td class="px-4 py-3 font-medium text-emerald-800">{{ i.Name }}</td>
+        <td class="px-4 py-3 text-gray-700">{{ i.Email }}</td>
+        <td class="px-4 py-3 text-gray-700">{{ i.PhoneNo }}</td>
+        <td class="px-4 py-3 text-gray-700">{{ i.Address }}</td>
+        <td class="px-4 py-3 text-center">
+            <div class="flex flex-col sm:flex-row justify-center gap-3">
+                {% if i.loginid.UserType == "pending" %}
+                    <a href="/ApproveCompany/{{ i.loginid.id }}"
+                       class="bg-emerald-600 text-white px-4 py-2 rounded-lg shadow-sm 
+                              hover:bg-emerald-700 hover:shadow-md transition duration-200">
+                        Approve
+                    </a>
+                    <a href="/RejectCompany/{{ i.loginid.id }}" 
+                       class="bg-red-500 text-white px-4 py-2 rounded-lg shadow-sm 
+                              hover:bg-red-600 hover:shadow-md transition duration-200">
+                        Reject
+                    </a>
+                {% elif i.loginid.UserType == "HR" %}
+                    <a href="/RejectCompany/{{ i.loginid.id }}" 
+                       class="bg-red-500 text-white px-4 py-2 rounded-lg shadow-sm 
+                              hover:bg-red-600 hover:shadow-md transition duration-200">
+                        Reject
+                    </a>
+                {% elif i.loginid.UserType == "rejected" %}
+                    <a href="/ApproveCompany/{{ i.loginid.id }}"
+                       class="bg-emerald-600 text-white px-4 py-2 rounded-lg shadow-sm 
+                              hover:bg-emerald-700 hover:shadow-md transition duration-200">
+                        Approve
+                    </a>
+                {% endif %}
+            </div>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5" class="text-center text-gray-500 py-6 italic">
+            No company requests found.
+        </td>
+    </tr>
+    {% endfor %}
+</tbody>
+
+            </table>
+        </div>
+    </div>
+</body>
+
+{% endblock %}

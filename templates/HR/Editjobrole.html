@@ -1,0 +1,68 @@
+{% extends "HR/homepagehr.html" %}
+
+{% block title %}Edit Job Role{% endblock %}
+
+{% block body %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Job Role</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-emerald-50 via-white to-green-50 p-8 min-h-screen">
+
+    <div class="max-w-md mx-auto bg-white shadow-2xl rounded-2xl p-8 border border-emerald-100">
+        <h2 class="text-3xl font-semibold text-emerald-700 text-center mb-8">✏️ Edit Job Role</h2>
+
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+
+       
+
+            <div class="flex flex-col">
+                <label for="company" class="mb-2 font-semibold text-gray-700">Company Name</label>
+                <input type="text" id="company" name="Company_Name" value="{{ val.HR_id.Name }}" 
+                       class="p-3 border border-gray-300 rounded-lg bg-gray-100 cursor-not-allowed" readonly>
+            </div>
+
+            <div class="flex flex-col">
+                <label for="description" class="mb-2 font-semibold text-gray-700">Description</label>
+                <input type="text" id="description" name="Description" value="{{ val.Description }}" 
+                       class="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-400">
+            </div>
+
+            <div class="flex flex-col">
+                <label for="experience" class="mb-2 font-semibold text-gray-700">Experience</label>
+                <input type="text" id="experience" name="Experience" value="{{ val.Experience }}" 
+                       class="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-400">
+            </div>
+
+            <div class="flex flex-col">
+                <label for="jobrole" class="mb-2 font-semibold text-gray-700">Job Role</label>
+                <input type="text" id="jobrole" name="Job_Role" value="{{ val.Job_Role }}" 
+                       class="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-400">
+            </div>
+
+            <div class="flex flex-col">
+                <label for="salary" class="mb-2 font-semibold text-gray-700">Salary</label>
+                <input type="text" id="salary" name="Salary" value="{{ val.Salary }}" 
+                       class="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-400">
+            </div>
+
+            <div class="text-center">
+                <input type="submit" value="Update" 
+                       class="bg-emerald-600 text-white px-6 py-2 rounded-lg shadow-sm hover:bg-emerald-700 hover:shadow-md transition duration-200 cursor-pointer">
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="/Viewjobrole" 
+                   class="text-emerald-700 font-semibold hover:underline hover:text-emerald-800">⬅ Back to Job Roles</a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>
+{% endblock %}

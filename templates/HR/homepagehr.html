@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Management Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateX(5px);
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body class="min-h-full bg-gray-50 font-sans">
+
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-6">
+                <div class="flex items-center space-x-4">
+                    <div class="bg-white bg-opacity-20 rounded-lg p-3 flex-shrink-0">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <h1 class="text-2xl font-bold">HR Management Portal</h1>
+                        <p class="text-blue-100 text-sm">Streamline your workforce management</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-4">
+                    <span class="text-blue-100">Welcome back, HR Admin</span>
+                    <div class="w-10 h-10 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex space-x-6">
+                <a href="#dashboard" class="nav-link flex items-center px-3 py-4 text-sm font-medium text-gray-900 border-b-2 border-blue-500 bg-blue-50 rounded-t">
+                    Dashboard
+                </a>
+                <a href="/Viewjobrole" class="nav-link flex items-center px-3 py-4 text-sm font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-50 border-b-2 border-transparent hover:border-gray-300">
+                    Job Roles
+                </a>
+                
+                <a href="/Viewrequested" class="nav-link flex items-center px-3 py-4 text-sm font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-50 border-b-2 border-transparent hover:border-gray-300">
+                    View Requested
+                </a>
+                   <a href="/Viewquestion" class="nav-link flex items-center px-3 py-4 text-sm font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-50 border-b-2 border-transparent hover:border-gray-300">
+                    Questions
+                </a>
+                 
+                <a href="/logout" class="nav-link flex items-center px-3 py-4 text-sm font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-50 border-b-2 border-transparent hover:border-gray-300">
+                 Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+              
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {% block body %}
+        <!-- Welcome Section -->
+        <div class="text-center mb-12 animate-fade-in">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">Dashboard Overview</h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">Manage your organization's human resources efficiently with our comprehensive suite of tools.</p>
+        </div>
+
+        <!-- Navigation Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Job Roles Card -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                <div class="bg-gradient-to-r from-blue-500 to-blue-600 p-6 flex flex-col items-center">
+                    <div class="flex items-center justify-center w-16 h-16 bg-white bg-opacity-20 rounded-lg mb-4">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white text-center">Job Roles</h3>
+                </div>
+                <div class="p-6 text-center">
+                    <p class="text-gray-600 mb-4">Create and manage job positions within your organization</p>
+                    <div class="flex items-center justify-center text-blue-600 font-medium space-x-1">
+                        <span>Manage Roles</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View Job Roles Card -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                <div class="bg-gradient-to-r from-purple-500 to-purple-600 p-6 flex flex-col items-center">
+                    <div class="flex items-center justify-center w-16 h-16 bg-white bg-opacity-20 rounded-lg mb-4">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white text-center">View Job Roles</h3>
+                </div>
+                <div class="p-6 text-center">
+                    <p class="text-gray-600 mb-4">Browse and review all existing job positions</p>
+                    <div class="flex items-center justify-center text-purple-600 font-medium space-x-1">
+                        <span>View All</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View Requested Card -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                <div class="bg-gradient-to-r from-orange-500 to-orange-600 p-6 flex flex-col items-center">
+                    <div class="flex items-center justify-center w-16 h-16 bg-white bg-opacity-20 rounded-lg mb-4">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white text-center">View Requested</h3>
+                </div>
+                <div class="p-6 text-center">
+                    <p class="text-gray-600 mb-4">Review pending requests and applications</p>
+                    <div class="flex items-center justify-center text-orange-600 font-medium space-x-1">
+                        <span>View Requests</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
+            <p class="text-gray-400">&copy; 2024 HR Management Portal. All rights reserved.</p>
+            <p class="text-gray-500 text-sm mt-2">Empowering organizations through efficient human resource management</p>
+        </div>
+    </footer>
+
+</body>
+</html>

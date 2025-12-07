@@ -1,0 +1,63 @@
+{% extends "HR/homepagehr.html" %}
+
+{% block title %}{% endblock %}
+
+{% block body %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Job</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-emerald-50 via-white to-green-50 p-8">
+
+    <div class="max-w-md mx-auto bg-white shadow-2xl rounded-2xl p-8 border border-emerald-100">
+        <h2 class="text-3xl font-semibold text-emerald-700 text-center mb-8">💼 Add Job</h2>
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+
+            <!-- ✅ Title Field Added -->
+           <div class="flex flex-col">
+                <label for="category" class="mb-2 font-semibold text-gray-700">Category</label>
+                <select name="category" id="category"
+                        class="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                    <option value="" disabled selected>Select Category</option>
+                    {% for course in cate %}
+                        <option value="{{ course.id }}">{{ course.category }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="flex flex-col">
+                <label for="job_role" class="mb-2 font-semibold text-gray-700">Job Role</label>
+                <input type="text" name="Job_Role" id="job_role" 
+                       class="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-400">
+            </div>
+
+            <div class="flex flex-col">
+                <label for="description" class="mb-2 font-semibold text-gray-700">Description</label>
+                <input type="text" name="Description" id="description" 
+                       class="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-400">
+            </div>
+
+            <div class="flex flex-col">
+                <label for="experience" class="mb-2 font-semibold text-gray-700">Experience</label>
+                <input type="text" name="Experience" id="experience" 
+                       class="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-400">
+            </div>
+
+            <div class="flex flex-col">
+                <label for="salary" class="mb-2 font-semibold text-gray-700">Salary</label>
+                <input type="text" name="Salary" id="salary" 
+                       class="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-400">
+            </div>
+
+            <div class="text-center">
+                <input type="submit" value="Add" 
+                       class="bg-emerald-600 text-white px-6 py-2 rounded-lg shadow-sm hover:bg-emerald-700 hover:shadow-md transition duration-200 cursor-pointer">
+            </div>
+        </form>
+    </div>
+
+</body>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "Administration/homepage.html" %}
+
+{% block title %}User Course Requests{% endblock %}
+
+{% block body %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Course Requests</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-emerald-50 via-white to-green-50 p-8">
+    <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-semibold text-emerald-700 text-center mb-6">📋 User Course Requests</h2>
+
+        <div class="overflow-x-auto bg-white shadow-2xl rounded-2xl border border-emerald-100">
+            <table class="min-w-full table-auto divide-y divide-emerald-200">
+                <thead class="bg-emerald-500 text-white">
+                    <tr>
+                        <th class="px-6 py-3 text-center">Username</th>
+                        <th class="px-6 py-3 text-center">Course</th>
+                        <th class="px-6 py-3 text-center">Total Fees (₹)</th>
+                        <th class="px-6 py-3 text-center">Status</th>
+                        <th class="px-6 py-3 text-center">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody class="divide-y divide-emerald-200">
+                    {% for req in req %}
+                    <tr class="hover:bg-emerald-50 transition duration-300">
+                        <td class="px-6 py-3 text-center text-gray-800">{{ req.student_id.Name }}</td>
+                        <td class="px-6 py-3 text-center text-gray-800">{{ req.course_id.course_name }}</td>
+                        <td class="px-6 py-3 text-center text-gray-800">{{ req.course_id.fees }}</td>
+
+                        <td class="px-6 py-3 text-center">
+                            {% if req.coursestatus == 'accepted' %}
+                                <span class="text-green-600 font-semibold bg-green-100 px-3 py-1 rounded-lg">Approved</span>
+                            {% elif req.coursestatus == 'rejected' %}
+                                <span class="text-red-600 font-semibold bg-red-100 px-3 py-1 rounded-lg">Rejected</span>
+                            {% else %}
+                                <span class="text-yellow-600 font-semibold bg-yellow-100 px-3 py-1 rounded-lg">Pending</span>
+                            {% endif %}
+                        </td>
+
+                        <td class="px-6 py-3 text-center space-x-2">
+                            {% if req.coursestatus == 'pending' %}
+                                <a href="/approve_request/{{ req.id }}">
+                                    <button class="bg-blue-500 hover:bg-blue-600 text-white py-1 px-4 rounded-lg shadow-md transition duration-300">Approve</button>
+                                </a>
+                                <a href="/reject_request/{{ req.id }}" onclick="return confirm('Are you sure you want to reject this request?');">
+                                    <button class="bg-red-500 hover:bg-red-600 text-white py-1 px-4 rounded-lg shadow-md transition duration-300">Reject</button>
+                                </a>
+
+                            {% elif req.coursestatus == 'accepted' %}
+                                <a href="/reject_request/{{ req.id }}" onclick="return confirm('Are you sure you want to reject this approved request?');">
+                                    <button class="bg-red-500 hover:bg-red-600 text-white py-1 px-4 rounded-lg shadow-md transition duration-300">Reject</button>
+                                </a>
+
+                            {% elif req.coursestatus == 'rejected' %}
+                                <a href="/approve_request/{{ req.id }}">
+                                    <button class="bg-blue-500 hover:bg-blue-600 text-white py-1 px-4 rounded-lg shadow-md transition duration-300">Approve</button>
+                                </a>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="px-6 py-4 text-center text-gray-500">No course requests available</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+{% endblock %}
